@@ -1,0 +1,20 @@
+mi-APIRest-nodejs-c26266
+Obligatorio Premisa:
+
+Actualmente nuestro cliente tiene diversos productos en catálogo y precisa disponer de una API Rest desde donde su tienda oficial pueda administrarlos, habilitando la posibilidad de Leer, Crear, Actualizar y Eliminar la información sobre los productos. La aplicación cuenta con una capa de autenticación para resguardad la seguridad de los datos que estarán alojados en una base de datos en la nube mediante el servicio Firestore de Firebase. Define una arquitectura escalable, separando las distintas responsabilidades de la aplicación en capas que permiten establecer rutas, controladores, servicios y modelos de forma clara y prolija, además de las carpetas necesarias para guardar middlewares y configuración a servicios externos. Finalmente, la aplicación cotempla el manejo de errores de forma clara, teniendo en cuenta fallos del tipo 404 para rutas no definidas, los estados 401 y 403 ante errores de autenticación y códigos de estado 400 y 500 cuando las peticiones contienen errores o nuestros servicios externos de datos no responden.
+
+Requerimientos del Proyecto
+
+Requerimiento #1: Configuración Inicial • Tiene un directorio donde alojarar el proyecto e incluye un archivo index.js como punto de entrada. • Inicia Node.js y configura npm usando el comando npm init -y. • Se agrego la propiedad "type": "module" en el archivo package.json para habilitar ESModules. Configura un script llamado start para ejecutar el programa con el comando npm run start.
+
+Requerimiento #2: Instalación de dependencias • Se Instalo express, cors, body-parser, dotenv, firebase y jsonwebtoken como dependencias del proyecto.
+
+Requerimiento #3: Configuración del servidor • Se creo un servidor web con express y realizar su configuración en el archivo index.js. • Se configuro CORS para habilitar las peticiones de origen cruzado, así las aplicaciones Frontend de la empresa pueden consultar al servicio sin problemas. • Se configuro el middleware global de body-parser para interpretar los body en formato JSON de las peticiones. • Se establece un middleware que maneje las rutas desconocidas, devolviendo el estado 404 y un mensaje.
+
+Requerimiento #4: Rutas • Se crea la capa de rutas del proyecto. • Establece las rutas necesarias para atender las peticiones que interactúan con productos, así como también la ruta de login para autenticar usuarios: o products.routes.js:  GET /api/products devuelve todos los productos.  GET /api/products/:id devuelve el producto con el ID indicado.  POST /api/products/create recibe en el cuerpo (body) de la petición la información sobre el nuevo producto para ser guardado en el servicio de datos en la nube.  DELETE /api/products/:id elimina el producto con el ID indicado. o auth.routes.js:  POST /auth/login recibe las credenciales de usuario en el cuerpo (body) de la petición y devuelve el Bearer token si son válidas o un error de autenticación en caso contrario.
+
+Requerimiento #5: Controladores y Servicios • Crea la capa de controladores para cada una de las rutas establecidas en el requerimiento anterior. • Crea la capa de servicios para atender a cada uno de los controladores.
+
+Requerimiento #6: Acceso a los datos • Crea la capa de modelos de la aplicación. • Crea un nuevo proyecto de Firestore en Firebase, agregar una colección para registrar nuevos productos y crear el primer documento de producto para darle estructura y tipos de datos. • Se configura y conecta Firebase en el proyecto. • Utiliza la instancia de Firebase creada y crea los métodos necesarios para que el modelo pueda interactuar con la base de datos remota. • Conecta los servicios con los modelos.
+
+Requerimiento #7: Protege tus rutas • Se configura JWT en el proyecto • Crea un middleware de autenticación y proteger las rutas correspondientes • Se agrega la lógica necesaria en el controlador de login para validar la identidad del usuario y devolver un Bearer Token.
