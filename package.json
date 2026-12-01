@@ -8,6 +8,7 @@
     "start": "node index.js"
   },
   "dependencies": {
+    "@vercel/connect": "^2.9.6",
     "body-parser": "^1.20.3",
     "cors": "^2.8.5",
     "dotenv": "^16.4.7",
